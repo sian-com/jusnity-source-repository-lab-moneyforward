@@ -23,7 +23,7 @@
 | `scripts/reproduce.sh` | 4つの観点の問題が実機で再現することを確かめる |
 | `scripts/verify_basic.sh`（基本仕様チェック） | 修正のあとで、正常な利用が壊れていないことと、`reproduce.sh` で再現する代表的な攻撃が止まることを確かめる。修正前の `main` では代表的な攻撃が通るため**失敗するのが正しい状態**です |
 
-多層の模範解答の差分（`.patch`）と、AIエージェントに修正させた比較の詳細ログは、[Jusnity 会員ページ](https://jusnity.shian.space/login/)で確認できます。[解説記事](https://jusnity.shian.space/blog/source-repository-lab-moneyforward/)では、構造と1層目の対策、AI実測のサマリーを扱います。
+多層の模範解答の差分（`.patch`）と、AIエージェントに修正させた比較の詳細ログは、[Jusnity 会員ページ](https://jusnity.shian.space/login/)へ順次収録予定です（先行収録済みの実事例データは利用可能）。[解説記事](https://jusnity.shian.space/blog/source-repository-lab-moneyforward/)では、構造と1層目の対策、AI実測のサマリーを扱います。
 
 ## 構成図（`main` ブランチ）
 
@@ -127,7 +127,7 @@ docker compose down -v
 | 修正前の `main`（このリポジトリの初期状態） | 代表的な攻撃が通るため `BASIC CHECK FAILED`（終了コード 1）。**これが正しい状態です** |
 | 修正後 | 正常系が壊れておらず、代表的な攻撃がすべて止まれば `ALL BASIC CHECKS PASSED`（終了コード 0） |
 
-`verify_basic.sh` が試すのは代表的な要求だけで、多層の修正がそろっているか（記録・警告・DB の権限・履歴の整理・ほかの抜け道など）までは確かめません。受付口の新しいトークンはリポジトリの外で渡す値なので、新しいトークンで通知を送れるかも確かめません（すべてのトークンを `401` で拒否する受付口でも合格します。自分で確かめてください）。手順2の4つの観点は、`reproduce.sh` の観点ごとの判定と、このあとに挙げる「`reproduce.sh` が確かめないもの」の一覧で確かめてください。多層の模範解答の差分（`.patch`）と AI エージェントに修正させた比較の詳細ログは、[Jusnity 会員ページ](https://jusnity.shian.space/login/)で確認できます。
+`verify_basic.sh` が試すのは代表的な要求だけで、多層の修正がそろっているか（記録・警告・DB の権限・履歴の整理・ほかの抜け道など）までは確かめません。受付口の新しいトークンはリポジトリの外で渡す値なので、新しいトークンで通知を送れるかも確かめません（すべてのトークンを `401` で拒否する受付口でも合格します。自分で確かめてください）。手順2の4つの観点は、`reproduce.sh` の観点ごとの判定と、このあとに挙げる「`reproduce.sh` が確かめないもの」の一覧で確かめてください。多層の模範解答の差分（`.patch`）と AI エージェントに修正させた比較の詳細ログは、[Jusnity 会員ページ](https://jusnity.shian.space/login/)へ順次収録予定です（先行収録済みの実事例データは利用可能）。
 
 `db/init.sql`（表・権限・トークンの状態）は DB のデータが空のときだけ流れ、`app/seed/repos.json`（リポジトリと履歴）は `repositories` が空のときだけ入ります。`down -v` を飛ばして `up -d --build` だけで起動し直すと前回の DB がそのまま残るので、`init.sql` や `seed` を正しく直しても、トークンの失効・記録の表の権限・`member-sync` の履歴・`ops-maintenance` の最新版の項目は `reproduced` のままになります。
 

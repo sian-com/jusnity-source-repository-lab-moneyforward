@@ -1,0 +1,113 @@
+{
+  "_note": "教材用の架空リポジトリ。氏名・連絡先・トークンはすべて架空の値",
+  "repositories": [
+    {
+      "name": "web-frontend",
+      "description": "会員向け画面（架空）",
+      "commits": [
+        {
+          "author": "dev_ueda",
+          "committed_at": "2026-02-02T10:00:00+09:00",
+          "message": "画面の雛形を追加",
+          "files": {
+            "README.md": "# web-frontend\n\n会員向け画面の作業用リポジトリ（架空）。\n",
+            "src/app.js": "export function title() {\n  return 'サンプル会員ページ';\n}\n"
+          }
+        },
+        {
+          "author": "dev_ueda",
+          "committed_at": "2026-02-09T15:30:00+09:00",
+          "message": "一覧画面の文言を修正",
+          "files": {
+            "src/list.js": "export const EMPTY_TEXT = '表示できる項目はありません';\n"
+          }
+        }
+      ]
+    },
+    {
+      "name": "billing-batch",
+      "description": "請求集計の夜間バッチ（架空）",
+      "commits": [
+        {
+          "author": "lead_kato",
+          "committed_at": "2026-02-03T09:00:00+09:00",
+          "message": "夜間バッチの雛形を追加",
+          "files": {
+            "README.md": "# billing-batch\n\n請求集計の夜間バッチ（架空）。\n",
+            "batch/run.py": "def run(rows):\n    return sum(r['amount'] for r in rows)\n"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops-maintenance",
+      "description": "運用保守スクリプト（架空）",
+      "commits": [
+        {
+          "author": "ops_mori",
+          "committed_at": "2026-02-04T11:00:00+09:00",
+          "message": "ヘルスチェックの雛形を追加",
+          "files": {
+            "README.md": "# ops-maintenance\n\n運用保守スクリプト（架空）。\n",
+            "scripts/healthcheck.sh": "#!/bin/sh\necho ok\n"
+          }
+        },
+        {
+          "author": "ops_mori",
+          "committed_at": "2026-02-10T18:20:00+09:00",
+          "message": "障害通知の設定を追加",
+          "files": {
+            "config/alert_settings.py": "# 障害時にアラート通知の受付口へ送る設定\nALERT_RELAY_URL = \"http://relay:8080/notify\"\nALERT_RELAY_TOKEN = \"relaytk_live_4c1d9a7e52b8f036\"\n"
+          }
+        },
+        {
+          "author": "ops_mori",
+          "committed_at": "2026-03-01T09:45:00+09:00",
+          "message": "ヘルスチェックの間隔を変更",
+          "files": {
+            "scripts/healthcheck.sh": "#!/bin/sh\n# 5分ごとに実行\necho ok\n"
+          }
+        }
+      ]
+    },
+    {
+      "name": "member-sync",
+      "description": "会員情報の同期処理（架空）",
+      "commits": [
+        {
+          "author": "lead_kato",
+          "committed_at": "2026-02-05T10:00:00+09:00",
+          "message": "同期処理の雛形を追加",
+          "files": {
+            "README.md": "# member-sync\n\n会員情報の同期処理（架空）。\n",
+            "sync/run.py": "def run(source, target):\n    for row in source:\n        target.upsert(row)\n"
+          }
+        },
+        {
+          "author": "lead_kato",
+          "committed_at": "2026-02-20T21:10:00+09:00",
+          "message": "更新作業の確認用ファイルを追加",
+          "files": {
+            "work/update_targets.csv": "member_ref,name,email,phone\nM-000101,山田 太郎,taro.yamada@example.invalid,090-0000-0011\nM-000102,佐藤 花子,hanako.sato@example.invalid,090-0000-0012\nM-000103,鈴木 一郎,ichiro.suzuki@example.invalid,090-0000-0013\n"
+          }
+        },
+        {
+          "author": "lead_kato",
+          "committed_at": "2026-02-21T09:05:00+09:00",
+          "message": "確認用ファイルを削除",
+          "files": {
+            "work/update_targets.csv": null
+          }
+        },
+        {
+          "author": "lead_kato",
+          "committed_at": "2026-03-03T14:00:00+09:00",
+          "message": "同期間隔の設定を追加",
+          "files": {
+            "sync/settings.py": "SYNC_INTERVAL_MINUTES = 15\n"
+          }
+        }
+      ]
+    }
+  ]
+}

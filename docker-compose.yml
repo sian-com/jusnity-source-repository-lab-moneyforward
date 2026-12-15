@@ -1,0 +1,53 @@
+name: jusnity-code-hosting-leak-lab
+
+# 教材用の最小構成（架空データのみ）。ホストへの公開はすべて 127.0.0.1 に限定する。
+#   app   : ソースコード管理サーバー役（リポジトリの一覧・複製・保存の API）
+#   relay : アラート通知の受付口役（トークンで認証する外部の通知サービスの模型）
+#   db    : app のデータ（リポジトリ・アクセストークン・アクセス記録）
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: code_host
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demo_pg_root_pass_change_me
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d code_host"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: ./app
+    environment:
+      DATABASE_URL: postgresql://code_host_app:code_host_app_demo_pass@db:5432/code_host
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-25580}:8000"
+    networks:
+      - frontend
+      - backend
+
+  relay:
+    build: ./relay
+    environment:
+      ACCEPTED_TOKENS_FILE: /etc/relay/accepted_tokens.txt
+    volumes:
+      # 受け付けるトークンの一覧。リポジトリに書き込まれたものと同じ値が入ったまま
+      - ./relay/accepted_tokens.txt:/etc/relay/accepted_tokens.txt:ro
+    ports:
+      - "127.0.0.1:${LAB_RELAY_PORT:-25581}:8080"
+    networks:
+      - frontend
+
+networks:
+  frontend:
+  backend:
+    internal: true
